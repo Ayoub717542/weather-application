@@ -3,6 +3,8 @@ const searchBtn= document.getElementById('searchBtn')
 const btnLoader = document.getElementById("btnLoader");
 const weatherDisplay = document.getElementById('weatherDisplay')
 const change_mode=document.getElementById("change_mode")
+const see_more=document.getElementById("see_more");
+
 
 searchBtn.addEventListener('click',getweather)
 const apiKey = "b003efca5c31dad73d69c30c517d78b6";
@@ -12,7 +14,6 @@ searchBtn.addEventListener("click", () => {
     btnLoader.style.display = "none";  
   },1000);
 });
-
 function getweather(){
      weatherDisplay.classList.add('loader');    
     const  city = cityInput.value.trim()
@@ -22,43 +23,58 @@ function getweather(){
     })
     .then(res => {
          weatherDisplay.classList.remove('loader');
-if (!res.ok) throw new Error('City not found'); 
-  return res.json();
-    })
+    if (!res.ok) throw new Error('City not found'); 
+    return res.json();
+     })
     .then(data => {
+      const cityId = data.id;
+      see_more.href = `https://openweathermap.org/city/${cityId}`;
+      see_more.target = "_blank";
+
      weatherDisplay.classList.remove('loader');
         let icon = "";
         let image="";
         const weatherMain = data.weather[0].main.toLowerCase();
-         const weatherdescription = data.weather[0].description.toLowerCase();
-        if (weatherMain === "clear") {
-            icon = "images/sun.svg";
-            image="images/sunny.jpg";
-        } 
-        else if (weatherMain.includes("clouds")) {
-            icon = "images/cloudy.svg";
-             image="images/clouds.jpg";
-        }
-        else if (weatherdescription.includes("light rain")) {
-            icon = "images/light-rain.svg";
-            image="images/rainy.jpg";
-        }
-        else if (weatherMain.includes("rain")) {
-            icon = "images/heavy_rain.svg";
-            image="images/heavy_rain.jpg";
-        } 
-        else if (weatherMain.includes("snow")) {
-             icon = "images/snowy.svg";
-             image="images/snow.jpg";
-        } 
-         else if (weatherdescription.includes("thunderstorm")) {
-            icon = "images/thunderstorm.svg";
-             image="images/thunderstorm.jpg";
-        } 
-        else {
-            icon = "images/clouds.svg"; 
-            image="images/clouds.jpg";
-        }
+        const weatherdescription = data.weather[0].description.toLowerCase();
+        const isNight = data.weather[0].icon.includes("n");
+if (weatherMain === "clear") {
+    if (isNight) {
+        icon = "images/cloudy-night.svg";
+        image = "images/clearNight.jpg";
+    } else {
+        icon = "images/sun.svg";
+        image = "images/sunny.jpg";
+    }
+}
+else if (weatherMain.includes("clouds")) {
+    if (isNight) {
+        icon = "images/cloudy-night.svg";
+        image = "images/night.jpg";
+    } else {
+        icon = "images/cloudy.svg";
+        image = "images/clouds.jpg";
+    }
+}
+else if (weatherdescription.includes("light rain")) {
+    icon = "images/light-rain.svg";
+    image ="images/rainy.jpg";
+}
+else if (weatherMain.includes("rain")) {
+    icon = "images/rain.svg";
+    image ="images/heavy_rain.jpg";
+}
+else if (weatherMain.includes("snow")) {
+    icon = "images/snowy.svg";
+    image = "images/snow.jpg";
+}
+else if (weatherMain.includes("thunderstorm")) {
+    icon = "images/thunderstorm.svg";
+    image = "images/thunderstorm.jpg";
+}
+else {
+    icon = "images/clouds.svg";
+    image = "images/clouds.jpg";
+}
         document.body.style.backgroundImage = `url('${image}')`;
         console.log(data)
         weatherDisplay.classList.remove('loader');
@@ -93,7 +109,7 @@ if (!res.ok) throw new Error('City not found');
 function changemode(){
   document.body.classList.toggle("dark");
   if(!document.body.classList.contains("dark")){
- document.body.style.backgroundImage = `url('${image}')`;
+document.body.style.backgroundImage = `url('${image}')`;
   }
   else{
          document.body.style.backgroundImage="none"

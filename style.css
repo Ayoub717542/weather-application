@@ -84,6 +84,8 @@ input{
   background: #ffffff;
   border-radius: 10px;
   color: white;
+  cursor: pointer;
+  border: none;
 }
 .temp {
   font-size: 4.8rem;
@@ -190,6 +192,7 @@ input{
 }
 #searchBtn {
     width: 30%;  
+    cursor: pointer;
 }
 .displayinfo .search_input{
     display: flex;
@@ -291,6 +294,7 @@ footer a {
 }
 #searchBtn {
     width: 30%;  
+    cursor: pointer;
 }
 .displayinfo .search_input{
     display: flex;
