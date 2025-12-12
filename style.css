@@ -1,0 +1,350 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+body{
+     background-image: url(images/defaultPic.jpg);
+    padding: 20px;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 100vh;    
+    transition: background-image 0.5s ease-in-out;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+}
+.displayinfo .title{
+    color: white;
+    padding-bottom: 3%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.displayinfo .search_input{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+#searchBtn {
+    background-color: rgb(33, 51, 206);
+    color: white;
+    width: 12%;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+input{
+    padding: 12px 18px;
+    width: 40%;
+    border: 2px solid #cacaca;
+    border-radius: 25px;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+ input:focus {
+    border-color: #1900f6;
+    box-shadow: 0 0 10px rgba(0, 25, 150, 0.6);
+}
+.weather-card {
+  display: flex;
+  justify-content: center;
+  border: none;
+  padding: 2%;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.925);
+  font-family: 'Segoe UI', sans-serif;
+}
+.weather-img{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.weather-img .Weatherimg{
+  width:8%;
+  height: 5%;
+}
+.weather-img .mode_img{
+  width: 50px;
+  height: 50px;
+}
+#change_mode{
+  background: #ffffff;
+  border-radius: 10px;
+  color: white;
+}
+.temp {
+  font-size: 4.8rem;
+  margin: 0;
+}
+.desc {
+  letter-spacing: 1.1px;
+  font-size: 1rem;  
+  margin: 5px 0;
+}
+.details {
+  margin: 5px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.details span{
+  display: flex;
+  align-items: center;
+}
+.icon {
+  width: 40px;
+  margin: 10px;
+}
+.weather-icon img{              
+    width: 18rem;
+}
+.card-infoes{
+    display: flex;
+    justify-content: space-around;
+    align-items: center; ;
+    padding: 1rem;
+    gap: 20vW;
+}
+.card_details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.loader {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  border: 3px solid #e6e4e4;
+  border-top: 3px solid #1886d0;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  margin-left: 5px;
+  animation: spin 1.5s linear infinite;
+}
+.dark{
+  background-color: rgb(13, 11, 82);
+  color: white;
+  transition: background-color 1s;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+footer a {
+    color: white;
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 0;
+}
+@media all and (max-width :390px){
+    body{
+    background-image: url(images/defaultPic.jpg);
+    padding: 10px;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 100vh;    
+    transition: background-image 0.5s ease-in-out;
+}
+.weather-card {
+  display: flex;
+  justify-content: center;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.925);
+  font-family: 'Segoe UI', sans-serif;
+}
+.displayinfo .title{
+    margin-top: 20px;
+    color: white;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+input{
+    width: 80%;
+    border: 2px solid #cacaca;
+    border-radius: 25px;
+}
+#searchBtn {
+    width: 30%;  
+}
+.displayinfo .search_input{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.icon {
+  width: 10%;
+  margin: 0;
+}
+.weather-icon img{              
+    width: 120px;
+}
+.temp {
+  font-size: 2.5rem;
+  margin: 0;
+}
+.details {
+  margin: 5px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.details p{
+    display: flex;
+    align-items: center;
+}
+
+#change_mode{
+  background: white;
+  border-radius: 10px;
+  color: white;
+  padding: 0px;
+}
+.card-infoes{
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  padding: 10px;
+  gap: 0vh;
+}
+.card_details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+     gap: 5px;
+}
+.details span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.icon {
+  width: 20%;
+  margin: 0;
+}
+
+
+footer a {
+    color: white;
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 0;
+}
+}
+
+
+@media all and (max-width :800px){
+    body{
+    background-image: url(images/defaultPic.jpg);
+    padding: 10px;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 100vh;    
+    transition: background-image 0.5s ease-in-out;
+}
+.weather-card {
+  display: flex;
+  justify-content: center;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.925);
+  font-family: 'Segoe UI', sans-serif;
+}
+.displayinfo .title{
+    margin-top: 20px;
+    color: white;
+    padding-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#searchBtn {
+    width: 30%;  
+}
+.displayinfo .search_input{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+input{
+   width: 60%;
+}
+.icon {
+  width: 15%;
+  margin: 0;
+}
+.weather-icon img{              
+    width: 100px;
+}
+.weather-img .Weatherimg{
+  width:65px;
+  height:40px;
+}
+.weather-img .mode_img{
+  width:30px;
+  height:30px;
+}
+.card_details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.details span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card-infoes{
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  gap: 0vh;
+}
+.card_details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+     gap: 8px;
+}
+footer a {
+    color: white;
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 0;
+}
+}
