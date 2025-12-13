@@ -5,7 +5,7 @@
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 body{
-     background-image: url(images/defaultPic.jpg);
+    background-image: url(images/defaultPic.jpg);
     padding: 20px;
     background-size: cover;
     background-position: center center;
@@ -37,7 +37,7 @@ body::before {
     gap: 5px;
 }
 #searchBtn {
-    background-color: rgb(33, 51, 206);
+    background-color: #3b43d6;
     color: white;
     width: 12%;
     padding: 12px 18px;
@@ -53,10 +53,18 @@ input{
     border-radius: 25px;
     font-size: 16px;
     transition: 0.3s ease;
+     outline: none;
+      background: transparent;
+      backdrop-filter: blur(15px);
+      color: white;
 }
  input:focus {
-    border-color: #1900f6;
-    box-shadow: 0 0 10px rgba(0, 25, 150, 0.6);
+    border-color: #4b7afd;
+    box-shadow: 0 0 10px rgb(0, 14, 82);
+}
+ #searchBtn:focus {
+    border-color: #5e87f8;
+    box-shadow: 0 0 10px rgb(0, 14, 82);
 }
 .weather-card {
   display: flex;
@@ -77,14 +85,15 @@ input{
   height: 5%;
 }
 .weather-img .mode_img{
-  width: 50px;
-  height: 50px;
+  width: 3rem;
+  height: 3rem;
 }
 #change_mode{
   background: #ffffff;
   border-radius: 10px;
   color: white;
   cursor: pointer;
+  padding: 4px;
   border: none;
 }
 .temp {
@@ -139,7 +148,7 @@ input{
   animation: spin 1.5s linear infinite;
 }
 .dark{
-  background-color: rgb(13, 11, 82);
+  background-color: rgb(5, 4, 32);
   color: white;
   transition: background-color 1s;
 }
@@ -147,8 +156,8 @@ input{
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
-footer a {
-    color: white;
+footer  {
+  color: white;
   display: flex;
   justify-content: center;
   position: fixed;
@@ -156,6 +165,13 @@ footer a {
   left: 0;
   width: 100%;
   padding: 10px 0;
+  z-index: 1000;
+}
+footer a {
+  letter-spacing: 2px;
+  font-size: large;
+  color: white;
+  text-decoration: none;
 }
 @media all and (max-width :390px){
     body{
@@ -184,15 +200,18 @@ footer a {
     justify-content: center;
     align-items: center;
 }
-
 input{
     width: 80%;
     border: 2px solid #cacaca;
     border-radius: 25px;
+    outline: none;
+    background: transparent;
+    backdrop-filter: blur(15px);
+    color: white;   
 }
 #searchBtn {
     width: 30%;  
-    cursor: pointer;
+    cursor: pointer;   
 }
 .displayinfo .search_input{
     display: flex;
@@ -221,13 +240,17 @@ input{
     display: flex;
     align-items: center;
 }
-
+.weather-img .mode_img{
+  width: 2rem;
+  height: 2rem;
+}
 #change_mode{
   background: white;
   border-radius: 10px;
   color: white;
-  padding: 0px;
+  padding: 1.5px 1px 0px 1px;
 }
+
 .card-infoes{
   display: flex;
   flex-direction: column;
@@ -250,17 +273,11 @@ input{
   width: 20%;
   margin: 0;
 }
-
-
 footer a {
-    color: white;
-  display: flex;
-  justify-content: center;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 10px 0;
+  letter-spacing: 2px;
+  font-size: small;
+  color: white;
+  text-decoration: none;
 }
 }
 
@@ -303,6 +320,10 @@ footer a {
 }
 input{
    width: 60%;
+    outline: none;
+      background: transparent;
+      backdrop-filter: blur(15px);
+      color: white;
 }
 .icon {
   width: 15%;
@@ -314,10 +335,6 @@ input{
 .weather-img .Weatherimg{
   width:65px;
   height:40px;
-}
-.weather-img .mode_img{
-  width:30px;
-  height:30px;
 }
 .card_details{
     display: flex;
@@ -341,14 +358,18 @@ input{
     align-items: center;
      gap: 8px;
 }
+
+#change_mode{
+  background: white;
+  border-radius: 10px;
+  color: white;
+  padding: 1.5px 1px 0px 1px;
+}
+
 footer a {
-    color: white;
-  display: flex;
-  justify-content: center;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 10px 0;
+  letter-spacing: 2px;
+  font-size: small;
+  color: white;
+  text-decoration: none;
 }
 }
