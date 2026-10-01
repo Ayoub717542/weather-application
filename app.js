@@ -2,8 +2,9 @@ const cityInput = document.getElementById('cityInput')
 const searchBtn= document.getElementById('searchBtn')
 const btnLoader = document.getElementById("btnLoader");
 const weatherDisplay = document.getElementById('weatherDisplay')
+const moreInfoLink = document.getElementById("more_infoes");
 const change_mode=document.getElementById("change_mode")
-
+let currentImage = 'images/images/clouds.jpg';  
 searchBtn.addEventListener('click',getweather)
 const apiKey = "b003efca5c31dad73d69c30c517d78b6";
 searchBtn.addEventListener("click", () => {
@@ -27,6 +28,9 @@ if (!res.ok) throw new Error('City not found');
     })
     .then(data => {
      weatherDisplay.classList.remove('loader');
+    const cityName = data.name;
+    moreInfoLink.href = `https://openweathermap.org/find?q=${cityName}`;
+    moreInfoLink.target = "_blank";
         let icon = "";
         let image="";
         const weatherMain = data.weather[0].main.toLowerCase();
@@ -59,6 +63,7 @@ if (!res.ok) throw new Error('City not found');
             icon = "images/clouds.svg"; 
             image="images/clouds.jpg";
         }
+        currentImage = image;
         document.body.style.backgroundImage = `url('${image}')`;
         console.log(data)
         weatherDisplay.classList.remove('loader');
@@ -93,10 +98,10 @@ if (!res.ok) throw new Error('City not found');
 function changemode(){
   document.body.classList.toggle("dark");
   if(!document.body.classList.contains("dark")){
- document.body.style.backgroundImage = `url('${image}')`;
   }
-  else{
-         document.body.style.backgroundImage="none"
+  else if (document.body.style.backgroundImage==="none"){
+    document.body.style.backgroundImage = `url('${image}')`;
   }
+ 
 }
 change_mode.addEventListener("click",changemode)
